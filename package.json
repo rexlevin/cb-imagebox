@@ -22,7 +22,7 @@
         "dev": "vite --port 5173",
         "build": "vite build",
         "preview": "vite preview",
-        "dist": "electron-builder --linux dir",
+        "dist": "electron-builder --dir",
         "start": "cross-env NODE_ENV=development electron -r ../canbox-core/injection.js . --app-id=cb-imagebox --no-sandbox"
     },
     "dependencies": {
