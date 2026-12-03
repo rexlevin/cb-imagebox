@@ -10,6 +10,14 @@
 
 const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
+const taskbar = require('./lib/taskbar');
+
+// 在窗口创建前设置 AppUserModelID，保证任务栏分组与固定项能关联到本 APP。
+// 该 API 仅 Windows 有效（canbox-core/env.js 已按 appId 设置过，这里用于不经 injection 直接启动的场景），
+// 非 Windows 平台显式跳过，避免依赖“其它平台为 no-op”这一实现细节。
+if (process.platform === 'win32') {
+    app.setAppUserModelId(taskbar.appUserModelId());
+}
 
 let mainWindow = null;
 
@@ -55,6 +63,8 @@ function createWindow() {
 app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     createWindow();
+    // 确保任务栏固定项与进程 AppUserModelID 关联（Windows）
+    taskbar.ensure();
 });
 
 app.on('window-all-closed', () => {

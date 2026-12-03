@@ -53,6 +53,7 @@
         "files": [
             "main.js",
             "preload.js",
+            "lib/**/*",
             "build/**/*",
             "package.json",
             "logo.png"
