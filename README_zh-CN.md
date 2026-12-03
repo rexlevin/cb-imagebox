@@ -1,6 +1,6 @@
 # ImageBox
 
-一个基于 [Canbox](https://rexlevin.github.io/canbox-pages/) 的强大图片处理工具箱 - 你的全能图片工具集合。
+一个基于 [Canbox](https://canbox-io.github.io/canbox-pages/) 的强大图片处理工具箱 - 你的全能图片工具集合。
 
 [English Documentation](./README.md)
 
@@ -65,9 +65,9 @@ npm run build
 
 ## Canbox 平台
 
-ImageBox 构建于 [Canbox](https://rexlevin.github.io/canbox-pages/) 之上 - 一个强大的桌面应用框架。了解更多关于 Canbox 的信息：
+ImageBox 构建于 [Canbox](https://canbox-io.github.io/canbox-pages/) 之上 - 一个强大的桌面应用框架。了解更多关于 Canbox 的信息：
 
-🔗 https://rexlevin.github.io/canbox-pages/
+🔗 https://canbox-io.github.io/canbox-pages/
 
 ## 界面预览
 
@@ -98,7 +98,7 @@ v0.0.3 版本已完成所有核心功能：
 
 ## 致谢
 
-- 为 [Canbox](https://rexlevin.github.io/canbox-pages/) 平台构建
+- 为 [Canbox](https://canbox-io.github.io/canbox-pages/) 平台构建
 - UI 组件由 [Naive UI](https://www.naiveui.org/) 提供
 - 图片处理由 [Jimp](https://github.com/jimp-dev/jimp) 驱动
 - HEIC 支持由 [heic-decode](https://github.com/catdad-experiments/heic-decode) 提供

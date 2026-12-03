@@ -1,6 +1,6 @@
 # ImageBox
 
-A powerful image processing toolkit for [Canbox](https://rexlevin.github.io/canbox-pages/) - your all-in-one image toolbox.
+A powerful image processing toolkit for [Canbox](https://canbox-io.github.io/canbox-pages/) - your all-in-one image toolbox.
 
 [中文文档](./README_zh-CN.md)
 
@@ -65,9 +65,9 @@ npm run build
 
 ## Canbox Platform
 
-ImageBox is built on top of [Canbox](https://rexlevin.github.io/canbox-pages/) - a powerful desktop application framework. Learn more about Canbox and its capabilities at:
+ImageBox is built on top of [Canbox](https://canbox-io.github.io/canbox-pages/) - a powerful desktop application framework. Learn more about Canbox and its capabilities at:
 
-🔗 https://rexlevin.github.io/canbox-pages/
+🔗 https://canbox-io.github.io/canbox-pages/
 
 ## Screenshots
 
@@ -98,7 +98,7 @@ Licensed under [Apache License 2.0](./LICENSE)
 
 ## Acknowledgments
 
-- Built for [Canbox](https://rexlevin.github.io/canbox-pages/)
+- Built for [Canbox](https://canbox-io.github.io/canbox-pages/)
 - UI components by [Naive UI](https://www.naiveui.org/)
 - Image processing powered by [Jimp](https://github.com/jimp-dev/jimp)
 - HEIC support by [heic-decode](https://github.com/catdad-experiments/heic-decode)

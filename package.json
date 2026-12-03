@@ -8,6 +8,13 @@
     "author": "rexlevin",
     "license": "Apache-2.0",
     "homepage": "https://github.com/rexlevin/cb-imagebox",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/rexlevin/cb-imagebox.git"
+    },
+    "bugs": {
+        "url": "https://github.com/rexlevin/cb-imagebox/issues"
+    },
     "main": "main.js",
     "logo": "logo.png",
     "keywords": [
