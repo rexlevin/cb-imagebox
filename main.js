@@ -8,7 +8,7 @@
  *（store/db/window 等），本文件只负责创建窗口并加载前端页面。
  */
 
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain } = require('electron');
 const path = require('path');
 const taskbar = require('./lib/taskbar');
 
@@ -20,6 +20,24 @@ if (process.platform === 'win32') {
 }
 
 let mainWindow = null;
+let rendererExitReady = false;
+let forceClose = false;
+
+// ---------------------------------------------------------------------------
+// IPC: 退出握手（主进程关闭窗口前先询问前端，前端不可用时直接放行）
+// ---------------------------------------------------------------------------
+ipcMain.on('imagebox.closeHandlerReady', (event) => {
+    if (mainWindow && event.sender === mainWindow.webContents) rendererExitReady = true;
+});
+
+ipcMain.handle('imagebox.performClose', (event) => {
+    if (!mainWindow || mainWindow.isDestroyed() || event.sender !== mainWindow.webContents) {
+        return { ok: false };
+    }
+    forceClose = true;
+    mainWindow.close();
+    return { ok: true };
+});
 
 function createWindow() {
     // 从 core store 读取上次窗口状态
@@ -45,6 +63,19 @@ function createWindow() {
         }
     });
 
+    // 页面加载失败（典型：未启动 vite dev server）、重载或渲染进程崩溃时，
+    // 前端不再具备关闭确认能力，标记失效，关闭交还给壳直接处理。
+    rendererExitReady = false;
+    forceClose = false;
+    mainWindow.webContents.on('did-start-navigation', (_e, _url, isInPlace, isMainFrame) => {
+        // 仅跨文档导航（整页重载 / 重新加载 URL）会让前端监听失效；SPA 路由切换不重置
+        if (isMainFrame && !isInPlace) rendererExitReady = false;
+    });
+    mainWindow.webContents.on('did-fail-load', (_e, _c, _d, _u, isMainFrame) => {
+        if (isMainFrame) rendererExitReady = false;
+    });
+    mainWindow.webContents.on('render-process-gone', () => { rendererExitReady = false; });
+
     const isDev = process.env.NODE_ENV === 'development';
     if (isDev) {
         mainWindow.loadURL('http://localhost:5173');
@@ -53,10 +84,19 @@ function createWindow() {
         mainWindow.loadFile(path.join(__dirname, 'build', 'index.html'));
     }
 
-    // 窗口关闭前保存窗口状态
-    mainWindow.on('close', () => {
+    // 窗口关闭前保存窗口状态；随后与前端做关闭握手
+    mainWindow.on('close', (event) => {
+        if (!mainWindow || mainWindow.isDestroyed()) return;
         const bounds = mainWindow.getBounds();
         winStateStore.set('bounds', bounds);
+        if (forceClose) return;
+        // 前端未就绪（白屏 / 加载失败 / 已崩溃）时不等待回执，直接放行关闭
+        if (!rendererExitReady || mainWindow.webContents.isCrashed()) {
+            forceClose = true;
+            return;
+        }
+        event.preventDefault();
+        mainWindow.webContents.send('imagebox.requestClose');
     });
 }
 

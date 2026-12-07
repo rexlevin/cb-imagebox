@@ -73,6 +73,18 @@ contextBridge.exposeInMainWorld('routeAPI', {
     }
 });
 
+// 暴露退出握手 API
+contextBridge.exposeInMainWorld('imagebox', {
+    // 声明前端已能处理关闭请求
+    closeReady: () => ipcRenderer.send('imagebox.closeHandlerReady'),
+
+    // 确认关闭，交由主进程真正关闭窗口
+    performClose: () => ipcRenderer.invoke('imagebox.performClose'),
+
+    // 订阅主进程的关闭请求
+    onRequestClose: (callback) => ipcRenderer.on('imagebox.requestClose', () => callback())
+});
+
 // 暴露语言持久化 API
 contextBridge.exposeInMainWorld('languageAPI', {
     getLanguage: async () => {

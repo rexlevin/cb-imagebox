@@ -41,6 +41,11 @@ watch(() => settingsStore.theme, (newTheme) => {
 
 // 初始化时设置主题和加载语言
 onMounted(async () => {
+    // 退出握手：先注册关闭请求监听，再声明前端已就绪。
+    // 本 APP 没有必须挽留的未保存状态，收到请求直接关闭。
+    window.imagebox.onRequestClose(() => window.imagebox.performClose())
+    window.imagebox.closeReady()
+
     document.documentElement.setAttribute('data-theme', settingsStore.theme)
     await settingsStore.initSettings()
     initI18n(settingsStore.language)
